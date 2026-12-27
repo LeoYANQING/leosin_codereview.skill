@@ -1,4 +1,0 @@
-interface:
-  display_name: "SGLang 风格的代码开发与评审"
-  short_description: "按维护者视角设计接口、编写代码、验证改动并评审 PR，适用于多种项目"
-  default_prompt: "请用 $sglang-engineering 处理当前的开发或评审任务，优先检查正确性、性能及可维护性，并说明验证依据。"

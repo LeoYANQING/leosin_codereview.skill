@@ -1,65 +1,75 @@
-# leosin_codereview.skill
+# Engineering
 
-一个面向日常开发与 Code Review 的 Codex 技能，借鉴 SGLang 的工程实践，适用于不同语言和项目。技能名为 `$sglang-engineering`。
+English · [简体中文](README.zh-CN.md)
 
-写代码时，从调用者能观察到的行为出发，先找边界条件，再用能区分新旧实现的测试验证。评审时默认只读，优先报告可复现、有实际影响的问题，并给出对应的修复和验证方法。
+**`$engineering`** is a Codex skill for writing and reviewing code across languages and repositories. It follows the conventions of the project you are working on.
 
-## 一分钟上手
+For implementation tasks, it starts with observable behavior, finds edge cases, and checks that the change solves the problem. For review requests, it stays read-only by default and reports concrete findings with a trigger, consequence, proposed fix, and verification step.
 
-在 Codex 中发送下面这条消息。
+## Install
 
-```text
-$skill-installer 请安装 https://github.com/LeoYANQING/leosin_codereview.skill/tree/main/sglang-engineering
-```
-
-也可以把仓库中的 [sglang-engineering](sglang-engineering/) 整个目录复制到 `$CODEX_HOME/skills/` 下。若未设置 `CODEX_HOME`，使用 `~/.codex/skills/`。安装后在新会话中试试以下请求。
+Send this message in Codex.
 
 ```text
-$sglang-engineering 帮我 review 当前 diff，只读。按影响排序，写出触发条件、后果和验证方法。
+$skill-installer Install https://github.com/LeoYANQING/leosin_codereview.skill/tree/main/engineering
+```
+
+For a manual installation, copy the entire [engineering](engineering/) directory into `$CODEX_HOME/skills/`. If `CODEX_HOME` is unset, use `~/.codex/skills/`. Keep the references and UI metadata with the entry point.
+
+**Upgrading from the original release?** Move the old skill folder out of the skills directory, install `engineering`, and update previous skill names and paths in your `AGENTS.md` files. Keep only one active copy.
+
+## Use it
+
+Try either prompt in a new session.
+
+```text
+$engineering Review the current diff without editing files. Order findings by impact and include a trigger, consequence, and verification step for each.
 ```
 
 ```text
-$sglang-engineering 给这个接口加超时参数。兼容老调用方，验证缺省值、显式 0 和负数。
+$engineering Add a timeout to this API. Keep old callers working and cover omitted, zero, and negative values.
 ```
 
-如果希望在一个项目里默认使用它，可以向项目的 `AGENTS.md` 添加一句话。
+To use the skill by default in a project, add this line to its `AGENTS.md`.
 
-> 写代码、重构、设计接口和做 Code Review 时，默认使用 `$sglang-engineering`，遵循本项目的具体约定。
+> Use `$engineering` by default for coding, refactoring, API design, and code review. Follow this project's conventions.
 
-## 一段示例评审
+The [English entry point](engineering/SKILL.md) contains the complete instructions. The [Chinese guide](engineering/SKILL.zh-CN.md) covers the same workflow. One installation provides both languages. Each guide links to references in its own language.
 
-假设接口约定 `None` 表示使用默认超时，`0` 表示立即返回。
+## Example review
+
+Suppose `None` means “use the default timeout” and `0` means “return immediately.”
 
 ```python
 def resolve_timeout_ms(timeout_ms: int | None) -> int:
     return timeout_ms or 1000
 ```
 
-> **P0 · 显式零值被覆盖**　`resolve_timeout_ms(0)` 返回 1000，调用者会多等一秒。用 `1000 if timeout_ms is None else timeout_ms` 区分缺省与零值。分别验证 `None`、`0`、`250` 对应 `1000`、`0`、`250`。
+> **P0 · An explicit zero is lost.** `resolve_timeout_ms(0)` returns 1000, allowing the caller to wait up to a second. Use `1000 if timeout_ms is None else timeout_ms`. Verify that `None`, `0`, and `250` resolve to `1000`, `0`, and `250`, respectively.
 
-如果调用方已经明确禁止零值，应先确认这条路径是否可达。评审结论取决于真实接口约定。
+If callers reject zero, first check whether the example is reachable. The actual API contract determines the finding.
 
-## 检查范围
+## What the skill checks
 
-| 类别 | 评审问题 |
+| Area | Review question |
 | --- | --- |
-| P0 正确性 | 边界值、异常、并发、资源释放会不会改变结果？ |
-| P1 性能 | 成本发生在启动时还是热路径？是否有可比的测量数据？ |
-| P2 可维护性 | 一条规则改动时，需要同步修改几个模块？ |
-| P3 表达 | 调用点能看出单位、类型、所有权和副作用吗？ |
-| P4 验证 | 哪个输入能让错误实现失败？实际验证了哪些路径？ |
+| P0 Correctness | Could edge cases, exceptions, concurrency, or cleanup change the outcome? |
+| P1 Performance | Does the cost occur at startup or on a hot path? Are the measurements comparable? |
+| P2 Maintainability | How many modules must change when a single rule changes? |
+| P3 Clarity | Can a reader see units, types, ownership, and side effects at the call site? |
+| P4 Verification | Which input exposes a faulty implementation? What was actually tested? |
 
-这些类别帮助安排检查顺序。合并风险根据具体影响判断，优先采用项目已有的分级和输出格式。
+Use these categories to prioritize attention. Assess merge risk by impact and follow the project's severity scale and output format.
 
-| 文件 | 用途 |
+| Guide | Scope |
 | --- | --- |
-| [SKILL.md](sglang-engineering/SKILL.md) | 入口、开发步骤和交付前自查 |
-| [评审方法](sglang-engineering/references/review.md) | 评审范围、证据要求和反馈格式 |
-| [接口与系统](sglang-engineering/references/systems.md) | API 兼容性、并发、性能与机器学习系统 |
-| [协作与交付](sglang-engineering/references/delivery.md) | 测试、Small PR、Stacked PR、重构和发布 |
+| [Skill entry point](engineering/SKILL.md) | Task selection, implementation, and final checks |
+| [Code review](engineering/references/review.md) | Scope, evidence, and communicating findings |
+| [APIs and systems](engineering/references/systems.md) | Compatibility, concurrency, performance, and ML systems |
+| [Collaboration and delivery](engineering/references/delivery.md) | Testing, small and stacked PRs, refactoring, and releases |
 
-## 致谢与许可
+## Acknowledgments and license
 
-设计参考了赵晨阳的 [Code Review Style Guide](https://github.com/zhaochenyang20/sglang-diffusion-routing/issues/32)、[SGLang 贡献指南](https://docs.sglang.io/docs/developer_guide/contribution_guide)和 [SGLang Omni 的编码规范](https://github.com/sgl-project/sglang-omni/blob/86f0dc6bafbcde4d388cf302cd2eccd8da2ec3b4/.claude/skills/code-review/coding-style.md)。本仓库为社区独立整理的技能。
+This independent community skill draws on Chenyang Zhao's [Code Review Style Guide](https://github.com/zhaochenyang20/sglang-diffusion-routing/issues/32), the [SGLang contribution guide](https://docs.sglang.io/docs/developer_guide/contribution_guide), and the [SGLang Omni coding style](https://github.com/sgl-project/sglang-omni/blob/86f0dc6bafbcde4d388cf302cd2eccd8da2ec3b4/.claude/skills/code-review/coding-style.md).
 
-本项目采用 [MIT 许可证](LICENSE)。
+Released under the [MIT License](LICENSE).

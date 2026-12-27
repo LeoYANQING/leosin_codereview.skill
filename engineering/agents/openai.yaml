@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering · 代码开发与评审"
+  short_description: "Write, test, and review code across projects · 跨项目开发、测试和评审"
+  default_prompt: "Use $engineering for this coding or review task. Report evidence and untested risks. 请用 $engineering 完成开发或评审，说明验证依据与未测风险。"
