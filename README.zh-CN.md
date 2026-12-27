@@ -1,12 +1,26 @@
-# Engineering
+# Engineering 与 Plot
 
 [English](README.md) · 简体中文
+
+仓库包含两个独立的 Codex 技能。可以只安装其中一个，也可以把两个目录并列放在技能目录下。
+
+## 用 `$plot` 绘制科研图表
+
+[`$plot`](plot/SKILL.zh-CN.md) 用于科研绘图、调整样式、多面板排版和导出检查。[柔和色板及来源](plot/references/palette.md)可按需参考，允许根据数据、背景和辨识度调整配色。
+
+将完整的 [plot](plot/) 文件夹复制到 `$CODEX_HOME/skills/`，未设置时使用 `~/.codex/skills/`。复制前先检查是否已有同名目录。[中文指南](plot/SKILL.zh-CN.md)和[英文入口](plot/SKILL.md)共用同一份色板。
+
+```text
+$plot 把两张散点图并排排版。即使某个面板缺少一组，也要保持各组颜色一致。按指定宽度检查导出的 PDF。
+```
+
+## 用 `$engineering` 开发与评审代码
 
 **`$engineering`** 是一个适用于多种语言和仓库的 Codex 开发与代码评审技能。具体写法遵循当前项目的约定。
 
 写代码时，从调用者能观察到的行为出发，先找边界条件，再用能区分新旧实现的测试验证。评审时默认只读，优先报告可复现、有实际影响的问题，并给出对应的修复和验证方法。
 
-## 安装
+### 安装
 
 在 Codex 中发送下面这条消息。
 
@@ -18,7 +32,7 @@ $skill-installer 请安装 https://github.com/LeoYANQING/leosin_codereview.skill
 
 **从初版升级时**，先将旧技能目录移出技能搜索路径，再安装 `engineering`，并更新各处 `AGENTS.md` 里的旧调用名和路径，避免重复触发。
 
-## 使用
+### 使用
 
 安装后在新会话中试试以下请求。
 
@@ -40,7 +54,7 @@ $engineering 只读评审这个单细胞基准实验，判断结果能否支持�
 
 [英文入口](engineering/SKILL.md)和[中文指南](engineering/SKILL.zh-CN.md)包含相同的工作流程。安装一次即可使用两种语言，各自链接到同语言的参考文档。
 
-## 一段示例评审
+### 一段示例评审
 
 假设接口约定 `None` 表示使用默认超时，`0` 表示立即返回。
 
@@ -53,7 +67,7 @@ def resolve_timeout_ms(timeout_ms: int | None) -> int:
 
 如果调用方已经明确禁止零值，应先确认这条路径是否可达。评审结论取决于真实接口约定。
 
-## 检查范围
+### 检查范围
 
 | 类别 | 评审问题 |
 | --- | --- |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plot · 科研绘图"
+  short_description: "Design and export scientific figures · 科研绘图、排版与导出"
+  default_prompt: "Use $plot to make a scientific figure from these data and check the exported result. 请用 $plot 根据这些数据绘制科研图表并核对导出结果。"

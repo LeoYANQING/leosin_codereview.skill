@@ -1,12 +1,26 @@
-# Engineering
+# Engineering and Plot
 
 English · [简体中文](README.zh-CN.md)
+
+This repository contains two independent Codex skills. Install either folder on its own or keep both as siblings in your skills directory.
+
+## Scientific plotting with `$plot`
+
+[`$plot`](plot/SKILL.md) creates and restyles scientific figures, arranges panels, and checks exported files. The [soft palette and its source](plot/references/palette.md) are optional. Adjust the colors for the data, background, and readability.
+
+Copy the complete [plot](plot/) folder into `$CODEX_HOME/skills/` or, if unset, `~/.codex/skills/`. Check for an existing `plot` folder before copying. Both [English](plot/SKILL.md) and [Chinese](plot/SKILL.zh-CN.md) guides use the same palette.
+
+```text
+$plot Arrange these two scatter plots side by side. Keep the same group colors when one panel lacks a group. Check the exported PDF at the requested width.
+```
+
+## Coding and review with `$engineering`
 
 **`$engineering`** is a Codex skill for writing and reviewing code across languages and repositories. It follows the conventions of the project you are working on.
 
 For implementation tasks, it starts with observable behavior, finds edge cases, and checks that the change solves the problem. For review requests, it stays read-only by default and reports concrete findings with a trigger, consequence, proposed fix, and verification step.
 
-## Install
+### Install
 
 Send this message in Codex.
 
@@ -18,7 +32,7 @@ For a manual installation, copy the entire [engineering](engineering/) directory
 
 **Upgrading from the original release?** Move the old skill folder out of the skills directory, install `engineering`, and update previous skill names and paths in your `AGENTS.md` files. Keep only one active copy.
 
-## Use it
+### Use it
 
 Try one of these prompts in a new session.
 
@@ -40,7 +54,7 @@ To use the skill by default in a project, add this line to its `AGENTS.md`.
 
 The [English entry point](engineering/SKILL.md) contains the complete instructions. The [Chinese guide](engineering/SKILL.zh-CN.md) covers the same workflow. One installation provides both languages. Each guide links to references in its own language.
 
-## Example review
+### Example review
 
 Suppose `None` means “use the default timeout” and `0` means “return immediately.”
 
@@ -53,7 +67,7 @@ def resolve_timeout_ms(timeout_ms: int | None) -> int:
 
 If callers reject zero, first check whether the example is reachable. The actual API contract determines the finding.
 
-## What the skill checks
+### What the skill checks
 
 | Area | Review question |
 | --- | --- |
