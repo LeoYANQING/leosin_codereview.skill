@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: "Use for coding, debugging, refactoring, API design, performance work, tests, code or PR review, CI, and releases in any project. Follow the target repository's conventions. 适用于写代码、修复缺陷、设计接口、评审改动、拆分 PR、测试与发版。"
+description: "Use for coding, debugging, refactoring, API design, performance work, tests, code or PR review, CI, and releases in any project. Includes scientific code review for data analysis, models, benchmarks, and reproducibility. Follow the target repository's conventions. 适用于写代码、修复缺陷、设计接口、评审改动、拆分 PR、测试与发版，含科研代码评审与结果复现检查。"
 ---
 
 # Writing and reviewing code
@@ -15,6 +15,7 @@ Help the next maintainer predict behavior, find where each rule lives, and repro
 
 - **Implement, debug, or refactor.** Make the requested change and review the final diff. For a request limited to a plan, explanation, or example, answer without editing the project.
 - **Review code, a commit, a diff, or a PR.** Read [Code review](references/review.md). Reviews are read-only by default. Lead with supported findings. If the user also requests fixes, preserve evidence of the original problem, fix it, and verify the result.
+- **Scientific code.** When implementation or review affects research data, statistical inference, model training or evaluation, spatial analysis, scientific benchmarks, or figure generation, also read [Scientific code review](references/scientific-review.md). Apply only checks relevant to the affected result.
 - **Design APIs, change module boundaries, or work on concurrency, services, or performance.** Read the relevant parts of [APIs and systems](references/systems.md).
 - **Plan or write PRs, organize tests, configure CI/CD, release, or migrate.** Read the relevant parts of [Collaboration and delivery](references/delivery.md). Distinguish advice, local preparation, and external actions. Stay within the user's authorization.
 

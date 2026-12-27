@@ -30,6 +30,10 @@ $engineering 帮我 review 当前 diff，只读。按影响排序，写出触发
 $engineering 给这个接口加超时参数。兼容老调用方，验证缺省值、显式 0 和负数。
 ```
 
+```text
+$engineering 只读评审这个单细胞基准实验，判断结果能否支持泛化到新供体。请追踪数据划分、预处理和指标汇总。
+```
+
 如果希望在一个项目里默认使用它，可以向项目的 `AGENTS.md` 添加一句话。
 
 > 写代码、重构、设计接口和做 Code Review 时，默认使用 `$engineering`，遵循本项目的具体约定。
@@ -65,8 +69,11 @@ def resolve_timeout_ms(timeout_ms: int | None) -> int:
 | --- | --- |
 | [中文技能指南](engineering/SKILL.zh-CN.md) | 入口、开发步骤和交付前自查 |
 | [评审方法](engineering/references/review.zh-CN.md) | 评审范围、证据要求和反馈格式 |
+| [科研代码评审](engineering/references/scientific-review.zh-CN.md) | 数据完整性、信息泄漏、统计有效性、空间正确性、算法与基准比较、科研结果复现 |
 | [接口与系统](engineering/references/systems.zh-CN.md) | API 兼容性、并发、性能与机器学习系统 |
 | [协作与交付](engineering/references/delivery.zh-CN.md) | 测试、Small PR、Stacked PR、重构和发布 |
+
+`$engineering` 已包含科研代码评审模块。开发自检或评审涉及科研结果时，按改动选择相关检查，区分已确认的缺陷、待验证的问题和投稿材料缺口。
 
 ## 致谢与许可
 

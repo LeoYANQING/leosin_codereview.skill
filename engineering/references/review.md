@@ -2,6 +2,8 @@
 
 English · [简体中文](review.zh-CN.md)
 
+When a change can affect a scientific result or its reproducibility, use [Scientific code review](scientific-review.md) alongside the four aspects below. Include the affected claim and the smallest check that could refute it.
+
 ## Examine four aspects
 
 1. **Motivation and technical context.** Establish scope, baseline, and intended behavior. Compare a PR with its target branch and a stacked PR with its immediate parent. In a working tree, include relevant staged, unstaged, and new files. Read call sites and downstream consumers to see whether an existing mechanism already meets the need.

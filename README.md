@@ -20,7 +20,7 @@ For a manual installation, copy the entire [engineering](engineering/) directory
 
 ## Use it
 
-Try either prompt in a new session.
+Try one of these prompts in a new session.
 
 ```text
 $engineering Review the current diff without editing files. Order findings by impact and include a trigger, consequence, and verification step for each.
@@ -28,6 +28,10 @@ $engineering Review the current diff without editing files. Order findings by im
 
 ```text
 $engineering Add a timeout to this API. Keep old callers working and cover omitted, zero, and negative values.
+```
+
+```text
+$engineering Review this single-cell benchmark for generalization to new donors. Trace the split, preprocessing, and metric aggregation. Keep the review read-only.
 ```
 
 To use the skill by default in a project, add this line to its `AGENTS.md`.
@@ -65,8 +69,11 @@ Use these categories to prioritize attention. Assess merge risk by impact and fo
 | --- | --- |
 | [Skill entry point](engineering/SKILL.md) | Task selection, implementation, and final checks |
 | [Code review](engineering/references/review.md) | Scope, evidence, and communicating findings |
+| [Scientific code review](engineering/references/scientific-review.md) | Data integrity, leakage, statistical validity, spatial correctness, algorithm and benchmark checks, and reproducibility |
 | [APIs and systems](engineering/references/systems.md) | Compatibility, concurrency, performance, and ML systems |
 | [Collaboration and delivery](engineering/references/delivery.md) | Testing, small and stacked PRs, refactoring, and releases |
+
+The scientific review module is included with `$engineering`. It applies during implementation and review when the change affects a research result. Use the relevant checks and keep confirmed defects, missing evidence, and submission materials separate.
 
 ## Acknowledgments and license
 
