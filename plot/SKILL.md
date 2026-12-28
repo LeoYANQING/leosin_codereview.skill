@@ -9,6 +9,14 @@ English · [简体中文](SKILL.zh-CN.md)
 
 Work in the user's plotting environment and follow their figure specifications. This skill works independently. For a palette, design suggestion, or code-only request, return just that deliverable.
 
+## Manuscript figure defaults
+
+Apply these defaults at the **final publication size**. Follow explicit user or venue specifications when they differ. Check the target journal's guide for its minimum font size.
+
+- **Type.** Default to **Arial, 6.8 pt** throughout, including tick labels, legends, and short annotations. Use **7 pt** for axis titles and **8 pt bold, upright lowercase** letters for panel labels (a, b, c). If Arial is unavailable or lacks a glyph, use a compatible sans-serif font for the affected text and disclose the substitution.
+- **Keep text sparse.** Omit in-figure titles, subtitles, explanatory paragraphs, and footnotes by default. Put explanations and statistical details in the accompanying caption. Keep essential labels, units, scale bars, and only the keys or annotations needed to interpret the marks. Share a legend when mappings match. If space is tight, simplify labels or rearrange panels before shrinking type.
+- **Line work.** Start with **0.6 pt** strokes. Omit background grids, shadows, and decorative elements unless they serve a specific reading task.
+
 ## Decide what the figure should show
 
 - Identify the comparison, observation unit, groups, measurement units, and intended output size. Inspect existing plotting code and the relevant input columns. Keep established category names, order, and color assignments unless asked to change them.
@@ -24,7 +32,7 @@ Work in the user's plotting environment and follow their figure specifications. 
 
 ## Assemble and verify
 
-1. Align panel edges and labels at the intended width. Share legends only when the encodings match. Label axes and units, and make any log scale or truncated range clear.
-2. Follow the requested export format. For editable text and line work, prefer PDF or SVG. For dense points or imagery, rasterize those layers when useful and keep labels as text. Set raster dimensions from intended print size and resolution. Preserve original inputs and avoid overwriting unrelated files.
-3. When a figure is requested and rendering is available, run the plotting code and reopen the export. Check representative values, group counts, legend assignments, aspect ratio, clipped labels, glyphs, and readability at final size. A successful save alone does not verify the figure.
+1. Align panels and labels at the intended width. For Nature Methods, allow up to 180 mm for a full-width figure. Make log scales and truncated ranges clear.
+2. Prefer PDF or SVG with editable text and vector lines. Embed fonts where supported. For raster exports or rasterized layers such as dense points, default to **600 dpi** at final size. Preserve original inputs and avoid overwriting unrelated files.
+3. When rendering is available, run the requested plot and reopen the export. Check the actual font and effective point sizes after scaling, glyphs, clipping, and readability. Verify representative values, group counts, legend assignments, and aspect ratio.
 4. Return the requested files and, when relevant, the plotting source or rerun command. Note consequential choices and any checks you could not perform. Keep private identifiers, paths, and raw data out of public examples and export metadata.
